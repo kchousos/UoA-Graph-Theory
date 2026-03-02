@@ -1,0 +1,272 @@
+% Created 2025-11-25 Τρι 23:10
+% Intended LaTeX compiler: pdflatex
+\documentclass[paper=a4, parskip=half]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+\usepackage[margin=1.4in]{geometry}
+\usepackage{microtype}
+\usepackage{etoolbox, pifont}
+\AtBeginEnvironment{quote}{\itshape}
+\AtEndEnvironment{quote}{\hfill \ding{111}}
+\usepackage{xcolor}
+\usepackage{unicode-math} % this also loads fontspec
+\setmainfont[Ligatures=TeX]{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\setmonofont[Scale=MatchLowercase]{Iosevka}
+\usepackage{longtable, booktabs, array, colortbl}
+\usepackage[newfloat, cache=false]{minted}
+\setminted{frame=single, framesep=2mm, linenos, breaklines, numbersep=0.5em, fontsize=\footnotesize}
+\usepackage[font={footnotesize}, margin=1cm, labelfont=bf]{caption}
+\usepackage{amsthm}
+\newtheorem{theorem}{Θεώρημα}[section]
+\theoremstyle{definition}
+\newtheorem{definition}{Ορισμός}[section]
+
+%% ox-latex features:
+%   !announce-start, bibliography-biblatex, !guess-pollyglossia, !guess-babel,
+%   !guess-inputenc, caption, maths, image, bibliography-biblatex-resources,
+%   !announce-end.
+
+\usepackage[style=ieee]{biblatex}
+
+
+\usepackage{capt-of}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{graphicx}
+
+\addbibresource{/home/kchou/HDD/Library/References/biblio.bib}
+\addbibresource{/home/kchou/Documents/03-Resources/Slipbox/Attachments/biblio.bib}
+
+%% end ox-latex features
+
+\author{Κωνσταντίνος Χούσος\\\medskip \small ΑΜ: 7115142500008, Α.Λ.ΜΑ.}
+\DefineBibliographyStrings{greek}{%
+pagetotals = {σελίδες},
+}
+\DeclareSourcemap{
+\maps[datatype=bibtex]{
+\map{
+\step[fieldsource=url]
+\step[fieldset=verba, origfieldval]
+}
+}
+}
+\DeclareFieldFormat{url}{\mkbibacro{URL}\addcolon\space\href{#1}{\url{\thefield{verba}}}}
+\date{25 Νοεμβρίου, 2025}
+\title{Θεωρία Γραφημάτων\\\medskip
+\large 2\textsuperscript{ο} πακέτο ασκήσεων}
+\hypersetup{
+         pdfencoding=auto,
+         psdextra,
+         pdfauthor={},
+         pdftitle={Θεωρία Γραφημάτων},
+         pdfkeywords={},
+         pdfsubject={},
+         pdfcreator={},
+         pdflang={Greek},
+         colorlinks=true,
+         linkcolor={purple},    
+         filecolor={cyan},
+         citecolor={red},    
+         urlcolor={blue}}
+\begin{document}
+
+\maketitle
+
+Έχουν απαντηθεί τα παρακάτω ερωτήματα, που παραθέτονται σε φθίνουσα σειρά προτίμησης για παρουσίαση της αντίστοιχης λύσης:
+
+\[10, 13, 11, 14, 1, 2, 5, 3, 15, 4.\]
+
+\newpage
+\tableofcontents
+\newpage
+\section{Ερώτημα 1}
+\label{sec:org9a6407c}
+\begin{quote}
+Κάθε δέντρο έχει τουλάχιστον \(\Delta(T)\) φύλλα.
+\end{quote}
+
+Έστω \(v\) η κορυφή όπου \(\mathrm{deg}(v) = \Delta(T)\). Καθώς το \(T\) είναι συνεκτικό κι άκυκλο, εάν αφαιρέσουμε την κορυφή \(v\) θα πάρουμε \(\Delta(T)\) υποδέντρα. Κάθε ένα από αυτά έχει τουλάχιστον ένα φύλλο, καθώς θα είναι:
+
+\begin{enumerate}
+\item Είτε μία μονή κορυφή, άρα δέντρο με \(n(T\prime)=1\) κι άρα ένα φύλλο,
+\item είτε υποδέντρο με τουλάχιστον ένα φύλλο --- το υποδέντρο θα έχει τουλάχιστον δύο φύλλα, αλλά το ένα μπορεί να ήταν γείτονας του \(v\).
+\end{enumerate}
+
+Άρα το αρχικό δέντρο έχει τουλάχιστον \(\Delta(T)\) φύλλα.
+\section{Ερώτημα 2}
+\label{sec:org21ef2d4}
+\begin{quote}
+Βρείτε όλα τα αυτοσυμπληρωματικά δέντρα.
+\end{quote}
+
+Δεδομένου δέντρου \(T\), έχουμε ότι \(m(T) = n(T) - 1\) \autocite[72]{thilykos2024} (από εδώ και πέρα θα χρησιμοποιούμε τον συμβολισμό \(n=n(T)\)). Για να είναι ένα δέντρο αυτοσυμπληρωματικό, θα πρέπει να είναι ισόμορφο με το γράφημα που προκύπτει αν προσθέσουμε όλα τα ζεύγη κορυφών που δεν υπάρχουν στο \(E(T)\) κι αφαιρέσουμε αυτά που υπάρχουν. Έτσι, το πλήθος των ακμών στο \(\overline{T}\) υπολογίζεται ως
+
+\[m(\overline{T}) = \binom{n}{2} - (n-1) = \frac{(n-1)(n-2)}{2}.\]
+
+Για να είναι ισόμορφα, πρέπει
+
+\[n-1 = \frac{(n-1)(n-2)}{2} \implies 2 = n - 2 \implies n = 4,\]
+
+δεδομένου ότι \(n>1\). Αν \(n=1\), τότε το δέντρο αποτελείται από μία μόνο κορυφή, άρα είναι αυτοσυμπληρωματικό.
+
+Όλα τα δέντρα με \(n=4\) είναι ισόμορφα είτε με το \(P_4\) είτε με το \(K_{1,3}\), όπου εύκολα επαληθεύεται ότι το πρώτο είναι ενώ το δεύτερο δεν είναι αυτοσυμπληρωματικό. Άρα τα αυτοσυμπληρωματικά δέντρα είναι όλα τα δέντρα ισόμορφα με το \((\{v\}, \emptyset)\) ή με το \((\{a,b,c,d\}, \{\{a,b\}, \{b,c\}, \{c,d\}\})\).
+\section{Ερώτημα 3}
+\label{sec:org1be0919}
+\begin{quote}
+Για κάθε γράφημα \(G\) τα παρακάτω είναι ισοδύναμα:
+
+\begin{enumerate}
+\item Το \(G\) έχει ακριβώς έναν κύκλο κι είναι συνεκτικό.
+\item Το \(G\) έχει μία ακμή \(e\) τέτοια ώστε το \(G\setminus e\) να είναι δέντρο.
+\item Το γράφημα είναι συνεκτικό και \(m(G) = n(G)\).
+\end{enumerate}
+\end{quote}
+
+\begin{itemize}
+\item \((1) \implies (2)\): Αφαιρώντας μία ακμή του κύκλου \(e\), το \(G\) γίνεται άκυκλο και συνεκτικό, δηλαδή δέντρο. Άρα το \(G\) έχει μία τέτοια ακμή ώστε \(G\setminus e\) να είναι δέντρο.
+
+\item \((2) \implies (1)\): Το \(G\setminus e\) πρέπει να είναι άκυκλο και συνεκτικό για να είναι δέντρο. Η \(e\) δεν μπορεί να μην βρίσκεται σε κύκλο στο \(G\), καθώς αν την αφαιρούσαμε τότε το τελικό γράφημα δεν θα ήταν συνεκτικό. Άρα το \(G\) πρέπει να περιέχει τουλάχιστον έναν κύκλο και πρέπει να είναι συνεκτικό.
+
+To \(G\) δεν μπορεί να περιέχει παραπάνω από έναν κύκλο, καθώς τότε θα παρέμενε τουλάχιστον ένας κύκλος μετά την αφαίρεση οποιασδήποτε \(e\), άρα το \(G\setminus e\) θα είχε κύκλο κι άρα δεν θα ήταν δέντρο. Άρα το \(G\) έχει ακριβώς έναν κύκλο.
+\end{itemize}
+
+Οπότε \((1) \iff (2)\).
+
+\begin{itemize}
+\item \((2) \implies (3)\): Το \(G\) πρέπει να είναι συνεκτικό ώστε \(G\setminus e\) να είναι δέντρο. Επίσης, εφόσον το \(G\setminus e\) είναι δέντρο, θα ισχύει ότι \(m(G\setminus e) = n(G\setminus e) - 1\). Καθώς έχουμε αφαιρέσει μόνο μία ακμή από το \(G\),
+
+\[m(G) = m(G\setminus e) + 1 = n(G\setminus e) - 1 + 1 = n(G\setminus e) = n(G).\]
+
+\item \((3) \implies (2)\): Έχουμε \(m(G) = n(G)\), με \(G\) συνεκτικό γράφημα. Το \(G\) δεν είναι δέντρο, καθώς τότε θα ίσχυε ότι \(m(G) = n(G) - 1 < n(G)\). Άρα εφόσον το \(G\) είναι συνεκτικό, έχουμε ότι περιέχει κύκλο. Άρα υπάρχει \(e\in E(G)\) τέτοιο ώστε το \(G\prime = G\setminus e\) να είναι συνεκτικό κι άκυκλο, δηλαδή δέντρο.
+\end{itemize}
+
+Οπότε \((2) \iff (3)\).
+
+Άρα, ισχύει η ισοδυναμία \((1) \iff (2) \iff (3)\).
+\section{Ερώτημα 4}
+\label{sec:org82c6b61}
+\begin{quote}
+Κάθε αυτομορφισμός ενός δέντρου διατηρεί αναλλοίωτο το κέντρο του.
+\end{quote}
+
+Το κέντρο ενός δέντρου \(T\) μπορεί να είναι είτε μία κορυφή είτε δύο γειτονικές κορυφές \autocite{jordan1869}. Ο αυτομορφισμός σαν απεικόνιση διατηρεί ίσες τις αποστάσεις μεταξύ των κορυφών, άρα απεικονίζει κορυφές με ελάχιστη εκκεντρότητα σε κορυφές με ελάχιστη εκκεντρότητα. Άρα το κέντρο του \(\phi(T)\) είναι ίδιο με αυτό του \(T\).
+\section{Ερώτημα 5}
+\label{sec:org68c32d8}
+\begin{quote}
+Ένα γράφημα είναι άκυκλο αν και μόνο αν περιέχει \(n(G) - m(G)\) συνεκτικές συνιστώσες.
+\end{quote}
+
+Έστω ότι το γράφημα \(G\) είναι συνεκτικό. Εφόσον είναι κι άκυκλο, πρόκειται για δέντρο κι έχουμε ότι \(m(G) = n(G) - 1\) \autocite[72]{thilykos2024}.
+
+\[n(G) - m(G) = n(G) - (n(G) - 1) = 1.\]
+
+Άρα το γράφημα \(G\) έχει όντως \(n(G) - m(G)\) συνεκτικές συνιστώσες.
+
+Έστω τώρα ότι το \(G\) δεν είναι συνεκτικό. Τότε, θα αποτελείται από \(k\) συνεκτικές συνιστώσες \(H\). Κάθε μία από αυτές θα είναι συνεκτική κι άκυκλη (από υπόθεση), άρα θα αποτελούν δέντρα. Παραπάνω αποδείξαμε ότι για κάθε δέντρο \(T\) ισχύει \(|\mathcal{C}(T)| = n(T) - m(T)\). Άρα συνολικά οι συνεκτικές συνιστώσες θα είναι
+
+\[\sum_{i \in [k]} \left( n(H_i) - m(H_{}) \right) = \sum_{i \in [k]} n(H_i) - \sum_{i \in [k]} m(H_i) = n(H) - m(H),\]
+
+άρα και πάλι ισχύει η ζητούμενη ιδιότητα.
+\section{Ερώτημα 10}
+\label{sec:org591cdf4}
+\begin{quote}
+Κάθε \(k\)-συνεκτικό γράφημα \(G\) με \(n\) κορυφές περιέχει τουλάχιστον \(\left\lceil \frac{kn}{2} \right\rceil\) ακμές.
+\end{quote}
+
+Εφόσον το \(G\) είναι \(k\)-συνεκτικό ισχύει ότι
+
+\begin{equation}
+\label{eq:orga3bd7c9}
+\mathrm{deg}(v) \geq k, \quad \forall v \in V(G),
+\end{equation}
+
+καθώς αλλιώς δεν θα υπήρχαν \(k\) εσωτερικώς διακεκριμένα μονοπάτια από την \(v\) προς οποιαδήποτε άλλη κορυφή. Επίσης, από λήμμα χειραψίας \autocite[24]{thilykos2024} έχουμε ότι
+
+\begin{equation}
+\label{eq:org5a292cf}
+\sum_{v \in V(G)} \mathrm{deg}(v) = 2m.
+\end{equation}
+
+Από τις εξισώσεις (\ref{eq:orga3bd7c9}, \ref{eq:org5a292cf}) προκύπτει ότι
+
+\[2m = \sum_{v \in V(G)} \mathrm{deg}(v) \geq kn \implies m \geq \frac{kn}{2}.\]
+
+Καθώς το \(m\) είναι ακέραιος, \(m \geq \left\lceil \frac{kn}{2} \right\rceil\).
+\section{Ερώτημα 11}
+\label{sec:org8fcbcf7}
+\begin{quote}
+Ένα δισυνεκτικό γράφημα έχει τον ίδιο αριθμό κορυφών κι ακμών αν και μόνο αν είναι κύκλος.
+\end{quote}
+
+Αν το γράφημα \(G\) είναι κύκλος \(C_n\), εύκολα επαληθεύουμε ότι \(n(G) = m(G)\) (\(\Leftarrow\)). Έστω τώρα ότι για ένα αυθαίρετο γράφημα \(G\) έχουμε ότι \(n(G) = m(G)\). Τότε θα δείξουμε ότι \(G \simeq C_{n(G)}\) (\(\Rightarrow\)). Πρώτον, το \(G\) θα έχει \(\delta(G) \geq 2\), καθώς αν υπήρχε \(v\) με \(\mathrm{deg}(v) = 1\) ο γείτονάς της θα ήταν αρθρική κορυφή προς αυτήν κι άρα δεν θα ήταν δισυνεκτικό \autocite[50]{thilykos2024}. Άρα
+
+\begin{equation}
+\label{eq:orgf81ee99}
+\mathrm{deg}(v) \geq 2, \quad \forall v \in V(G).
+\end{equation}
+
+Από το λήμμα χειραψίας \autocite[24]{thilykos2024} ισχύει:
+
+\[
+\sum_{v \in V(G)} \mathrm{deg}(v) = 2 m(G) = 2n(G)
+\]
+
+Από υπόθεση. Ο μέσος όρος των βαθμών θα είναι
+
+\begin{equation}
+\label{eq:org5c6ebe1}
+\frac{1}{n(G)} \sum_{v \in V(G)} \mathrm{deg}(v) = \frac{1}{n(G)} 2n(G) = 2.
+\end{equation}
+
+Από (\ref{eq:orgf81ee99}, \ref{eq:org5c6ebe1}) προκύπτει ότι
+
+\[\mathrm{deg}(v) = 2, \quad \forall v \in V(G).\]
+
+Εφόσον το γράφημα \(G\) είναι συνεκτικό κι ο βαθμός κάθε κορυφής είναι ακριβώς 2, \(G \simeq C_n\).
+\section{Ερώτημα 13}
+\label{sec:org6636f60}
+\begin{quote}
+Αν ένα 3-κανονικό γράφημα έχει αρθρική κορυφή τότε έχει και γέφυρα.
+\end{quote}
+
+Έστω \(v\) η αρθρική κορυφή του 3-κανονικού \(G\). Έχουμε ότι \(\mathrm{deg}(v) = 3\). Εφόσον είναι αρθρική, με την αφαίρεσή της θα προκύπτουν είτε δύο είτε τρεις συνεκτικές συνιστώσες --- παραπάνω δεν γίνεται καθώς έχει τρεις γείτονες. Αν προκύπτουν δύο σ.σ., οι δύο γείτονές της θα πρέπει να είναι στην μία ενώ ο άλλος στην άλλην. Άρα η ακμή που ενώνει τον τελευταίο με την \(v\) είναι γέφυρα.  Αν προκύπτουν τρεις σ.σ., κάθε ακμή ενώνει την \(v\) με μία κορυφή της κάθε σ.σ., άρα έχουμε 3 γέφυρες.
+\section{Ερώτημα 14}
+\label{sec:org04ea673}
+\begin{quote}
+Κάθε δύο μέγιστα μονοπάτια ενός συνεκτικού γραφήματος έχουν μία κοινή κορυφή.
+\end{quote}
+
+Ορίζουμε δύο μέγιστα μονοπάτια ενός συνεκτικού γραφήματος \(G\) τα \(P_1 = \{u, \dots, v\}, P_2 = \{a, \dots, z\}\) διακεκριμένα μεταξύ τους, με μήκος \(l\). Καθώς το \(G\) είναι συνεκτικό, υπάρχει μονοπάτι \(P\) από την \(u\) στην \(a\). Καθώς οι \(u,a\) είναι άκρα μέγιστων μονοπατιών, οι γείτονές τους βρίσκονται αποκλειστικά στα \(P_1, P_2\)  αντίστοιχα. Άρα το μονοπάτι που τις ενώνει περνάει κι από τα δύο μέγιστα μονοπάτια.
+
+Έστω \(x\) η τελευταία κορυφή του \(P_1\) που ανήκει στο \(P\), πριν αρχίσουν οι κορυφές εκτός \(P\). Η \(x\) έχει απόσταση τουλάχιστον \(l/2\) από την \(u\) --- αλλιώς χωρίς βλάβη της γενικότητας επιλέγουμε την \(v\) για αρχή του \(P\). Η \(x\) ενώνεται μέσω κάποιου μονοπατιού με την \(y\), όπου είναι η πρώτη κορυφή του \(P_2\) στο \(P\). Η \(y\) θα απέχει τουλάχιστον \(l/2\) από την \(a\), με παρόμοια λογική. Το μονοπάτι ανάμεσα στις \(x,y\) θα είναι μήκους τουλάχιστον 1. Άρα το συνολικό μονοπάτι του \(P\) είναι
+
+\[\mathrm{len}(P) \geq \frac{l}{2} + \frac{l}{2}+ 1 > l.\]
+
+Άρα βρήκαμε μονοπάτι μεγαλύτερο από τα μέγιστα. Άτοπο. Άρα τα \(P_{1}, P_2\) έχουν κοινή κορυφή. Βλ. σχήμα \ref{fig:org1bd91e0} για τη σχηματική αναπαράσταση του προβλήματος.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.9\linewidth]{Attachments/clipboard-20251125T222933.png}
+\caption{\label{fig:org1bd91e0}Το μονοπάτι \(P\) που ενώνει τα άκρα \(u,a\) των μέγιστων μονοπατιών \(P_1, P_2\).}
+\end{figure}
+\section{Ερώτημα 15}
+\label{sec:orgd9bc174}
+\begin{quote}
+Περιγράψτε τα γραφήματα \(n\) κορυφών χωρίς γέφυρες όπου \(C_4 \not \leq_{\text{τπ}} G\) και \(K_{1,5} \not\subseteq_{\text{υπ}} G\).
+\end{quote}
+
+Λόγω \(K_{1,5} \not\subseteq_{\text{υπ}} G\), έχουμε ότι \(\Delta(G) \leq 4\). Επίσης λόγω \(C_4 \not \leq_{\text{τπ}} G\), το \(G\) θα περιέχει το πολύ τρίγωνα, όσον αφορά κύκλους. Μία ακμή μπορεί να ανήκει μόνο σε ένα τρίγωνο, αλλιώς θα σχηματιζόταν υπογράφημα \(C_4\). Άρα, μπορούμε να έχουμε αλυσιδωτά τρίγωνα (όπου η κορυφή της τομής θα έχει τέσσερις γείτονες) με το πολύ ένα \guillemotleft{}φύλλο\guillemotright{} στις υπόλοιπες κορυφές.
+\printbibliography
+\end{document}

@@ -1,0 +1,302 @@
+% Created 2025-12-30 Τρι 02:32
+% Intended LaTeX compiler: pdflatex
+\documentclass[paper=a4, parskip=half]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage{greek}
+\setotherlanguage{english}
+\usepackage[margin=1.4in]{geometry}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{ragged2e}
+\usepackage{mdframed}
+\newenvironment{problem}
+{%
+\begin{mdframed}[
+topline=false,
+bottomline=false,
+leftline=false,
+rightline=true,
+linecolor=gray!50,
+linewidth=0.8pt,
+innerleftmargin=5em,
+innerrightmargin=1em,
+innertopmargin=0.6em,
+innerbottommargin=0.6em,
+skipabove=1em,
+skipbelow=1em
+]
+\raggedleft
+\sffamily\itshape\footnotesize
+\color{gray}
+}
+{%
+\end{mdframed}
+}
+\usepackage{unicode-math} % this also loads fontspec
+\setmainfont[Ligatures=TeX]{Libertinus Serif}
+\setsansfont[Scale=MatchUppercase]{Lato}
+\setmathfont{Libertinus Math}
+\setmonofont[Scale=MatchLowercase]{Iosevka}
+\usepackage{longtable, booktabs, array, colortbl}
+\usepackage[newfloat, cache=false]{minted}
+\setminted{frame=single, framesep=2mm, linenos, breaklines, numbersep=0.5em, fontsize=\footnotesize}
+\usepackage[font=footnotesize, margin=1cm, labelfont=bf]{caption}
+\usepackage{amsthm}
+\newtheorem{theorem}{Θεώρημα}
+\newtheorem{lemma}{Λήμμα}
+\theoremstyle{definition}
+\newtheorem{definition}{Ορισμός}
+\theoremstyle{remark}
+\newtheorem*{remark}{Παρατήρηση}
+\usepackage[headsepline]{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\ihead{3\textsuperscript{ο} Πακέτο Ασκήσεων}
+\ohead{Θεωρία Γραφημάτων}
+\setkomafont{pagehead}{\sffamily\small\upshape\bfseries}
+
+%% ox-latex features:
+%   !announce-start, bibliography-biblatex, !guess-pollyglossia, !guess-babel,
+%   !guess-inputenc, caption, maths, image, svg, bibliography-biblatex-resources,
+%   !announce-end.
+
+\usepackage[style=ieee]{biblatex}
+
+
+\usepackage{capt-of}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\usepackage{graphicx}
+
+\usepackage[inkscapelatex=false]{svg}
+
+\addbibresource{/home/kchou/HDD/Library/References/biblio.bib}
+\addbibresource{/home/kchou/Documents/03-Resources/Slipbox/Attachments/biblio.bib}
+
+%% end ox-latex features
+
+\author{Κωνσταντίνος Χούσος\\\medskip \small ΑΜ: 7115142500008, Α.Λ.ΜΑ.}
+\DefineBibliographyStrings{greek}{%
+pagetotals = {σελίδες},
+}
+\renewcommand*{\bibfont}{\normalfont\small}
+\DeclareSourcemap{
+\maps[datatype=bibtex]{
+\map{
+\step[fieldsource=url]
+\step[fieldset=verba, origfieldval]
+}
+}
+}
+\DeclareFieldFormat{url}{\mkbibacro{URL}\addcolon\space\href{#1}{\url{\thefield{verba}}}}
+\date{30 Δεκεμβρίου, 2025}
+\title{Θεωρία Γραφημάτων\\\medskip
+\large 3\textsuperscript{ο} Πακέτο Ασκήσεων}
+\hypersetup{
+         pdfencoding=auto,
+         psdextra,
+         pdfauthor={},
+         pdftitle={Θεωρία Γραφημάτων},
+         pdfkeywords={},
+         pdfsubject={},
+         pdfcreator={},
+         pdflang={Greek},
+         colorlinks=true,
+         linkcolor={purple},    
+         filecolor={cyan},
+         citecolor={red},    
+         urlcolor={blue}}
+\begin{document}
+
+\maketitle
+
+Έχουν απαντηθεί τα παρακάτω ερωτήματα, που παραθέτονται σε φθίνουσα σειρά προτίμησης για παρουσίαση της αντίστοιχης λύσης:
+
+\begin{center}
+5, 1, 7, 2, 3, 6, 4, 10.
+\end{center}
+
+\thispagestyle{empty}
+\newpage
+\section*{Ερώτημα 1}
+\label{sec:org621fcc5}
+\begin{problem}
+Δείξτε ότι υπάρχουν άπειρα συνεκτικά 4-κανονικά γραφήματα.
+\end{problem}
+
+Για \(n \geq 5\) ορίζουμε το γράφημα \(G_n\) ως ένα γράφημα με \(V(G_n) = \{0, 1, \dots, n-1\}\) και \(E(G_n)\) την ένωση των τεσσάρων ακμών
+
+\begin{equation}
+\label{eq:orgbc2d022}
+\{i, \; i \pm 1 \mod n\}, \quad \{i, \; i \pm 2 \mod n\}
+\end{equation}
+
+για κάθε \(i \in V(G_n)\).  Ένα παράδειγμα τέτοιου γραφήματος φαίνεται στο σχήμα \ref{fig:orgab4e101}.
+
+\begin{figure}[htbp]
+\centering
+\includesvg[width=.75\linewidth]{static/1.n-5}
+\caption{\label{fig:orgab4e101}4-κανονικό γράφημα \(G_5\), κατασκευασμένο βάσει της μεθοδολογίας που περιγράφεται στο ερώτημα \hyperref[sec:org621fcc5]{1}. Με διακεκομένες γραμμές συμβολίζονται οι ακμές που δημιουργούνται για \(i = 2\) βάσει των κανόνων της εξίσωσης \ref{eq:orgbc2d022}.}
+\end{figure}
+
+Καθώς κάθε κορυφή \(i \in V(G_n)\) έχει ακριβώς 4 γείτονες εκ κατασκευής, το γράφημα είναι \emph{4-κανονικό}. Επίσης, έχει ως υπογράφημα τον κύκλο \(C_n\) --- λόγω των ακμών \(\{i, \; i \pm 1 \mod n\}\) για κάθε \(i\) --- άρα είναι \emph{συνεκτικό}. Καθώς τα παραπάνω ισχύουν για οποιοδήποτε \(n\geq 5\), υπάρχουν \textbf{άπειρα} συνεκτικά 4-κανονικά υπογραφήματα.
+\section*{Ερώτημα 2}
+\label{sec:org9af0aed}
+\begin{problem}
+Κάθε \(k\)-κανονικό διμερές γράφημα όπου \(k \geq 1\) περιέχει τέλειο ταίριασμα.
+\end{problem}
+
+Έστω \(G=(A \cup B, E)\) ένα διμερές \(k\)-κανονικό γράφημα για \(k\geq 1\). Καθώς το \(G\) είναι \(k\)-κανονικό, κάθε κορυφή στα \(A,B\) θα έχει βαθμό \(k\). Άρα
+
+\[|E| = k|A| = k|B| \implies |A| = |B|.\]
+
+Έστω \(S \subseteq A\) και \(N_G(S)\) η γειτονιά του \(S\) στο \(B\). Καθώς το \(G\) είναι \(k\)-κανονικό, από το \(S\) εξέρχονται \(k|S|\) ακμές προς το \(N_G(S)\). Επίσης, κάθε γείτονας στο \(N_G(S)\) μπορεί να έχει το πολύ \(k\) εισερχόμενες ακμές από αυτές. Οπότε έχουμε ότι
+
+\[k |S| \leq k|N_G(S)| \implies |S| \leq |N_G(S)|.\]
+
+Εφόσον το \(S\) επιλέγεται αυθαίρετα, η παραπάνω ανισότητα ισχύει για οποιοδήποτε \(S \subseteq A\). Άρα λόγω του θεωρήματος του Hall \autocite[127]{thilykos2024} υπάρχει ταίριασμα \(M\) που καλύπτει όλες τις κορυφές του \(A\). Καθώς \(|A| = |B|\), καλύπτονται όλες οι κορυφές του \(A\) \emph{και} του \(B\). Άρα το ταίριασμα \(M\) είναι \textbf{τέλειο}.
+\section*{Ερώτημα 3}
+\label{sec:orga4e166a}
+\begin{problem}
+Έστω \(G\) γράφημα, \(M\) μέγιστο ταίριασμα του \(G\) και \(M'\) μεγιστικό ταίριασμα του \(G\). Δείξτε ότι \(|M'| \geq \frac{|M|}{2}\).
+\end{problem}
+
+Έστω το γράφημα \(G=(V, M \cup M')\). Ισχύει ότι \(\Delta(G) = 2\), καθώς μία κορυφή μπορεί να έχει το πολύ μία ακμή από το κάθε ταίριασμα. Προκύπτει ότι κάθε συνιστώσα του \(G\) θα είναι είτε μονοπάτι \(P\) είτε άρτιος κύκλος \(C\) με εναλλασσόμενες ακμές των \(M, M'\).
+
+Καθώς το \(M'\) είναι μεγιστικό, δεν μπορεί να υπάρξει μονοπάτι στο \(G\) που ξεκινάει και τελειώνει με ακμές του \(M\). Αν υπήρχε, τα άκρα του δεν θα καλύπτονταν από το \(M'\) κι άρα θα μπορούσε να δημιουργηθεί μεγαλύτερο μονοπάτι με διαφορετική επιλογή ακμών για το \(M'\). Άτοπο από μεγιστικότητα.
+
+Εάν μία συνιστώσα του \(G\) είναι κύκλος, έχουμε ότι
+
+\begin{equation}
+\label{eq:org99997be}
+|M \cap C| = |M' \cap C| \leq 2 |M' \cap C|,
+\end{equation}
+
+ενώ αν είναι μονοπάτι θα ισχύει ότι
+
+\begin{equation}
+\label{eq:org64ccb8d}
+|M \cap P| \leq |M' \cap P| + 1 \leq 2|M' \cap P|
+\end{equation}
+
+όπως δείξαμε και πριν. Προσθέτοντας τις ανισότητες \ref{eq:org99997be} και \ref{eq:org64ccb8d} κατά μέλη, για όλες τις συνιστώσες θα έχουμε ότι
+
+\[|M| \leq 2|M'| \iff \frac{|M|}{2} \leq |M'|.\]
+\section*{Ερώτημα 4}
+\label{sec:orge329ecf}
+\begin{problem}
+Κάθε 3-κανονικό γράφημα \(G\) χωρίς γέφυρες περιέχει ταίριασμα μεγέθους \(\frac{1}{3} m(G)\).
+\end{problem}
+
+Εφόσον το \(G\) είναι 3-κανονικό, από λήμμα χειραψίας \autocite[24]{thilykos2024} προκύπτει ότι:
+
+\[m(G) = \frac{3n}{2} \implies \frac{1}{3}m(G) = \frac{n}{2}.\]
+
+Άρα χρειάζεται να δείξουμε ότι το \(G\) περιέχει \textbf{τέλειο ταίριασμα}.
+
+Έστω αυθαίρετο \(S \subseteq V(G)\) κι έστω \(H\) μία περιττή συνεκτική συνιστώσα του \(G \setminus S\). Εφόσον το \(G\) είναι 3-συνεκτικό, κάθε κορυφή στο \(H\) έχει βαθμό τρία στο \(G\). Λόγω του ότι το πλήθος κορυφών \(|V(H)|\) είναι περιττό εξ ορισμού, το άθροισμα των βαθμών των κορυφών του \(H\) θα ισούται με \(3 |V(H)|\) και θα είναι περιττό. Τέλος, οι εσωτερικές ακμές του \(H\) θα συνεισφέρουν άρτιο αριθμό στο παραπάνω άθροισμα. Άρα, ο οι ακμές που συνδέουν το \(H\) στο \(S\)\footnote{Εφόσον \(H\) συνεκτική συνιστώσα που προκύπτει από \(G\setminus S\), θα ενώνεται μόνο με το \(S\).} είναι \emph{περιττές} στο πλήθος. Εφόσον το \(G\) είναι χωρίς γέφυρες, κάθε τέτοια \(H\) θα ενώνεται με το \(S\) μέσω τουλάχιστον δύο ακμών. Εφόσον δείξαμε ότι το πλήθος αυτών των ακμών θα είναι περιττό, τελικά θα ενώνεται με τουλάχιστον \textbf{τρεις} ακμές.
+
+Καθώς κάθε κορυφή του \(S\) θα έχει βαθμό τρία, συνολικά θα υπάρχουν το πολύ \(3|S|\) ακμές μεταξύ των \(S, G \setminus S\). Με άλλα λόγια, κάθε περιττή συνιστώσα \(H\) θα στέλνει τουλάχιστον τρεις ακμές προς το \(S\), ενώ το \(S\) συνολικά μπορεί να δεχθεί το πολύ \(3|S|\) ακμές. Άρα προκύπτει ότι
+
+\begin{equation}
+\label{eq:org39200d7}
+3 o(G\setminus S) \leq 3|S| \implies o(G\setminus S) \leq |S|,
+\end{equation}
+
+όπου \(o(G)\) το πλήθος συνεκτικών συνιστωσών με περιττό πλήθος κορυφών του \(G\). Αν δεν υπάρχει κανένα τέτοιο \(H\), τότε \(o(G\setminus S) = 0\) κι άρα η ανισότητα εξακολουθεί να ισχύει.
+
+Η ανισότητα \ref{eq:org39200d7} ικανοποιεί τη συνθήκη του θεωρήματος του Tutte για τέλεια ταιριάσματα \autocite[44]{diestel2025}. Άρα το \(G\) περιέχει τέλειο ταίριασμα, δηλαδή ταίριασμα μεγέθους \(\frac{n}{2}=\frac{1}{3}m(G)\).
+\section*{Ερώτημα 5}
+\label{sec:org9c93e1e}
+\begin{problem}
+Έστω \(G\) ένα γράφημα με μοναδικό τέλειο ταίριασμα \(M\). Δείξτε ότι:
+\begin{enumerate}
+\item To \(G\) δεν έχει \(M\)-εναλλασσόμενους κύκλους.
+\item Εάν το \(M\) είναι διμερές τότε κάθε μέρος έχει κορυφή βαθμού 1.
+\item Δώστε παράδειγμα ενός γραφήματος με \(\delta(G) \geq 2\) που έχει μοναδικό τέλειο ταίριασμα.
+\end{enumerate}
+\end{problem}
+
+\begin{enumerate}
+\item Έστω \(C\) ένας \(M\)-εναλλασσόμενος κύκλος του \(G\). Κατασκευάζουμε ταίριασμα \(M'\) τέτοιο ώστε
+
+\[M' = (M \setminus (M \cap C)) \cup (C \setminus M),\]
+
+δηλαδή επρόκειτο για το ταίριασμα \(M\) όπου αντικαθιστούμε τις ακμές που είναι στον κύκλο με τις ακμές του κύκλου που δεν είναι στο ταίριασμα. Το ταίριασμα \(M'\) είναι \emph{τέλειο} καθώς κάθε κορυφή του κύκλου εξακολουθεί να καλύπτεται και \emph{διαφέρει} από το \(M\). \textbf{Άτοπο}, καθώς \(M\) μοναδικό τέλειο ταίριασμα. Άρα το \(G\) δεν μπορεί να έχει \(M\)-εναλλασσόμενους κύκλους.
+
+\item Έστω \(G=(A \cup B, E)\). Έστω επίσης ότι για κάθε \(v \in A, \mathrm{deg}(v) \geq 2\). Ξεκινώντας από μία τυχαία κορυφή του \(A\), επιλέγουμε μία ακμή του \(M\) και κινούμαστε στον αντίστοιχο γείτονα, μετά μία ακμή εκτός του \(M\), μετά πάλι του \(M\) κοκ. Καθώς κάθε κορυφή έχει τουλάχιστον 2 γείτονες, πάντα θα υπάρχει μία εντός και μία εκτός ακμή. Επίσης, καθώς το \(A\) είναι πεπερασμένο, αυτή η διαδικασία θα καταλήξει κάποια στιγμή σε κύκλο, ο οποίος θα είναι \(M\)-εναλλασσόμενος. Από το υποερώτημα 1 αυτό απαγορεύεται. Άρα οδηγούμαστε σε \textbf{άτοπο}. Οπότε υπάρχει κορυφή στο \(A\) με βαθμό ένα. Αντίστοιχα και για το \(B\).
+
+\item Ένα παράδειγμα τέτοιου γραφήματος φαίνεται στο σχήμα \ref{fig:orgfac04bd}.
+
+\begin{figure}[htbp]
+\centering
+\includesvg[width=.75\linewidth]{static/5.unique-pm}
+\caption{\label{fig:orgfac04bd}Γράφημα \(G\) με \(\delta(G) = 2\) με μοναδικό τέλειο ταίριασμα \(M\). Στο \(M\) ανήκουν οι κόκκινες ακμές. Επαληθεύεται εύκολα πως κανένα άλλο ταίριασμα \(M' \neq M\) δεν είναι τέλειο.}
+\end{figure}
+\end{enumerate}
+\section*{Ερώτημα 6}
+\label{sec:orgdf51d74}
+\begin{problem}
+Αν ένα γράφημα \(G\) έχει πάνω από 10 κορυφές τότε κάποιο από τα \(G, \overline{G}\) είναι μη-επίπεδο.
+\end{problem}
+
+Έστω ότι για γράφημα \(G\), τέτοιο ώστε \(n(G) > 10\), \emph{και} το \(G\) \emph{και} το \(\overline{G}\) είναι επίπεδα. Τότε θα ίσχυε και για τα δύο η γνωστή ανισότητα \autocite[88]{thilykos2024}:
+
+\begin{align*}
+m(G) &\leq 3n - 6 \\
+m \left( \overline{G} \right) &\leq 3n - 6,
+\end{align*}
+
+με \(n = n(G) = n \left( \overline{G} \right)\). Όμως, ισχύει ότι
+
+\begin{gather*}
+m(G) + m \left( \overline{G} \right) = \binom n 2 \implies \binom n 2 \leq 2(3n-6) = 6n - 12 \iff \\
+\frac{n(n-1)}{2} \leq 6n -12 \iff n^2 - 13n + 24 \leq 0 \iff \\
+(n-3)(n-8) \leq 0,
+\end{gather*}
+
+που ισχύει μόνο για \(3 \leq n \leq 8\). Άρα για \(n>10\) η ανισότητα δεν ισχύει. Δηλαδή δεν γίνεται \emph{και} το \(G\) \emph{και} το \(\overline{G}\) να είναι επίπεδα. Άρα κάποιο αυτά είναι μη-επίπεδο.
+\section*{Ερώτημα 7}
+\label{sec:orga764890}
+\begin{problem}
+Γενικεύστε τον τύπο του Euler για γενικά (μη-συνεκτικά) επίπεδα γραφήματα.
+\end{problem}
+
+Πρώτα παραθέτουμε τον τύπο του Euler \autocite[88]{thilykos2024}:
+
+\begin{theorem}[Τύπος του Euler]
+Έστω \(\Gamma\) συνεκτικό ενεπίπεδο πολυγράφημα με \(n\) κορυφές, \(m\) ακμές και \(r\) όψεις. Τότε
+
+\[m + 2 = r + n.\]
+\label{org0f5367b}
+\end{theorem}
+
+Έστω ένα ενεπίπεδο γράφημα \(\Gamma\) με \(k\) συνεκτικές συνιστώσες. Προσθέτουμε στο \(\Gamma\) \(k-1\) ακμές έτσι ώστε να ενώνονται οι τελευταίες. Προκύπτει ένα συνεκτικό ενεπίπεδο γράφημα \(\Gamma'\). Για το νέο γράφημα, έχουμε ότι
+
+\begin{gather*}
+n' = n \\
+m' = m + (k-1) \\
+r' = r,
+\end{gather*}
+όπου το \(r'=r\) ισχύει καθώς οι καινούργιες ακμές δεν δημιουργούν καινούργιες όψεις αλλά απλά τέμνουν την εξωτερική. Καθώς το \(\Gamma'\) είναι συνεκτικό εκ κατασκευής, μπορούμε να εφαρμόσουμε τον τύπο του Euler (θ. \ref{org0f5367b}):
+
+\[m' + 2 = r' + n' \iff m + k - 1 + 2 = r + n \iff m + k - 1 = r + n.\]
+
+Ο παραπάνω τύπος είναι η γενίκευση του τύπου του Euler για μη συνεκτικά ενεπίπεδα γραφήματα, όπου \(k\) ο αριθμός συνεκτικών συνιστωσών. Παρατηρούμε ότι για \(k=1\) επαληθεύεται από τον γνωστό τύπο του Euler.
+\section*{Ερώτημα 10}
+\label{sec:org13668e2}
+\begin{problem}
+Δείξτε ότι αν το \(G\) είναι ένα μεγιστικά επίπεδο γράφημα με 6 κορυφές τότε η προσθήκη οποιασδήποτε ακμής δημιουργεί ένα γράφημα που περιέχει ως τοπολογικό έλασσον και το \(K_5\) και το \(K_{3,3}\).
+\end{problem}
+
+Καθώς το \(G\) είναι \emph{μεγιστικά} επίπεδο γράφημα, η προσθήκη οποιασδήποτε ακμής \(e \not\in E(G)\) το καθιστά μη-επίπεδο. Από την άρνηση του θεωρήματος του Kuratowski \autocite[94]{thilykos2024}, το \(G + e\) θα περιέχει ή το \(K_5\) ή το \(K_{3,3}\) ως τοπολογικό έλασσον. Όμως, για \(n(G) = 6\), η ύπαρξη του ενός συνεπάγεται και την ύπαρξη του άλλου. Άρα το \(G+e\) περιέχει και τα δύο.
+\printbibliography
+\end{document}
